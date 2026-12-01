@@ -59,6 +59,7 @@ in
     openssl
     zip
     unzip
+    ncdu
 
     # Software Development Utilities
     git
@@ -74,7 +75,6 @@ in
     postgresql
     valkey
     pi-coding-agent
-    lazygit
     (google-cloud-sdk.withExtraComponents (
       with google-cloud-sdk.components;
       [
@@ -83,7 +83,6 @@ in
     ))
     sqlite
     duckdb
-    buf
     terraform
     terragrunt
     argo-workflows
@@ -91,14 +90,9 @@ in
     kubernetes
     kubernetes-helm
     helm-ls
-    codex
-    claude-code
-    opencode
     tilt
     k3d
     jq
-    hurl
-    bruno
     direnv
     nix-direnv
     whois
@@ -119,12 +113,10 @@ in
     zed-editor
     package-version-server # for Zed!
     vscode
-    ghidra
     github-desktop
     headlamp
     mongodb-compass
     caido-desktop
-    burpsuite
     dbeaver-bin
 
     # Language Servers, Daemons, Et cetera.
