@@ -60,6 +60,7 @@ in
     zip
     unzip
     ncdu
+    zathura
 
     # Software Development Utilities
     git
@@ -147,6 +148,9 @@ in
     nodejs_26
     bun
     corepack
+
+    ## LaTeX
+    texliveMedium
   ];
 
   virtualisation.docker.enable = true;
