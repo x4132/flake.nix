@@ -75,6 +75,14 @@
         ];
       };
 
+      nixosConfigurations.sync-host = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/sync-host
+          agenix.nixosModules.default
+        ];
+      };
+
       # $ sudo nixos-rebuild switch --flake .#sandbox-nuc0
       nixosConfigurations.sandbox-nuc0 = inputs.sandbox-nuc0.nixosConfigurations.sandbox-nuc0;
     };
