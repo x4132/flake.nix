@@ -46,6 +46,15 @@
   systemd.services.syncthing.unitConfig.ConditionPathExists =
     config.age.secrets.syncthing-key.path;
 
+  # Match the disk layout of the qemu image so nixos-rebuild works on the running VM.
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/nixos";
+    fsType = "ext4";
+    autoResize = true;
+  };
+  boot.loader.grub.devices = [ "/dev/vda" ];
+  boot.growPartition = true;
+
   boot.initrd.availableKernelModules = [ "virtio_pci" "virtio_blk" ];
   services.qemuGuest.enable = true;
   system.stateVersion = "26.05";
