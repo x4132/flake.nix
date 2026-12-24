@@ -191,7 +191,8 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-darwin": "nixpkgs-darwin",
-        "sandbox-nuc0": "sandbox-nuc0"
+        "sandbox-nuc0": "sandbox-nuc0",
+        "supertalk-src": "supertalk-src"
       }
     },
     "sandbox-nuc0": {
@@ -210,6 +211,23 @@
         "type": "path"
       },
       "parent": []
+    },
+    "supertalk-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798088575,
+        "narHash": "sha256-O0QJ3BoAUhz9pQ26uNrWwofK8r058uG8zx8LS2uSuQ0=",
+        "ref": "main",
+        "rev": "2b6768bb711d9fa37e040b49277ae94f903f2d31",
+        "revCount": 5,
+        "type": "git",
+        "url": "https://github.com/x4132/supertalk-scrape.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://github.com/x4132/supertalk-scrape.git"
+      }
     },
     "systems": {
       "locked": {

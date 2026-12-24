@@ -14,6 +14,11 @@
     # server
     agenix.url = "github:ryantm/agenix";
 
+    supertalk-src = {
+      url = "git+https://github.com/x4132/supertalk-scrape.git?ref=main";
+      flake = false;
+    };
+
     sandbox-nuc0.url = "path:./hosts/sandbox-nuc0";
     sandbox-nuc0.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -82,6 +87,12 @@
           ./hosts/sync-host
           agenix.nixosModules.default
         ];
+      };
+
+      nixosConfigurations.scrape-host = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs.supertalkSource = inputs.supertalk-src;
+        modules = [ ./hosts/scrape-host ];
       };
 
       # $ sudo nixos-rebuild switch --flake .#sandbox-nuc0
