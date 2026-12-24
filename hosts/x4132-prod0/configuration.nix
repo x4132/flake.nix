@@ -112,6 +112,7 @@
 
   # age secrets
   age.secrets = {
+    amp-orb-provider.file = ./secrets/amp-orb-provider.age;
     microbin.file = ./secrets/microbin.age;
     miniflux.file = ./secrets/miniflux.age;
     vaultwarden.file = ./secrets/vaultwarden.age;

@@ -68,6 +68,7 @@
           ./hosts/x4132-prod0/services/homepage.nix
           ./hosts/x4132-prod0/services/docker.nix
           ./hosts/x4132-prod0/services/site.nix
+          ./hosts/x4132-prod0/services/amp-orbs.nix
           agenix.nixosModules.default
           {
             environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
