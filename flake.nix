@@ -15,7 +15,7 @@
     agenix.url = "github:ryantm/agenix";
 
     supertalk-src = {
-      url = "git+https://github.com/x4132/supertalk-scrape.git?ref=main";
+      url = "git+ssh://git@github.com/x4132/supertalk-scrape.git?ref=main";
       flake = false;
     };
 
