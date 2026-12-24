@@ -1,5 +1,10 @@
 { config, pkgs, ... }:
 {
+  imports = [
+    # no login users yet; add members once there are
+    (import ../../common/config-editors.nix { })
+  ];
+
   networking.hostName = "sync-host";
   networking.useDHCP = true;
 

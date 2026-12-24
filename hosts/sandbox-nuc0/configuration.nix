@@ -15,6 +15,7 @@
     (import ../../common/git-config.nix {
       signingKey = "/home/sandbox/.ssh/id_ed25519.pub";
     })
+    (import ../../common/config-editors.nix { members = [ "sandbox" ]; })
   ];
 
   qt = {

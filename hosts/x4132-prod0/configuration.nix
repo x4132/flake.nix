@@ -10,6 +10,10 @@
 }:
 
 {
+  imports = [
+    (import ../../common/config-editors.nix { members = [ "msvc" ]; })
+  ];
+
   # Use the GRUB 2 boot loader.
   boot.loader.grub.enable = true;
   # boot.loader.grub.efiSupport = true;
@@ -27,7 +31,6 @@
     extraGroups = [
       "wheel"
       "docker"
-      "config_editors"
     ];
     # packages = with pkgs; [
     # ];
@@ -49,7 +52,6 @@
   users.groups = {
     msvc = { };
     qbt = { };
-    config_editors = { };
   };
 
   # List packages installed in system profile. To search, run:
