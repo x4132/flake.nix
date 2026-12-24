@@ -1,0 +1,29 @@
+name: Release sync-host image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - name: Build image
+        run: nix build .#nixosConfigurations.sync-host.config.system.build.images.qemu --no-update-lock-file --out-link image
+
+      # The uncompressed image is over GitHub's 2 GiB limit for release files.
+      - name: Compress image
+        run: nix shell --inputs-from . nixpkgs#qemu-utils --command qemu-img convert -c -O qcow2 image/*.qcow2 sync-host.qcow2
+
+      # This release is public. Never add plaintext secrets to the sync-host config.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="sync-host-${GITHUB_SHA::12}"
+          gh release create "$version" sync-host.qcow2 --target "$GITHUB_SHA" --title "$version" --notes "" --latest
