@@ -1,10 +1,19 @@
 name: Release sync-host image
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - flake.nix
+      - flake.lock
+      - hosts/sync-host/**
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Build one at a time so an older commit cannot finish last and become the latest release.
+concurrency: sync-host-image
 
 jobs:
   release:
