@@ -14,6 +14,9 @@ in
     serviceConfig = {
       DynamicUser = true;
       StateDirectory = "amp-orb-provider";
+      # DynamicUser mounts the state directory noexec, but uv loads the Daytona
+      # SDK's compiled libraries from its cache there.
+      ExecPaths = "/var/lib/amp-orb-provider";
       EnvironmentFile = config.age.secrets.amp-orb-provider.path; # set AMP_ORB_PROVIDER_TOKEN DAYTONA_API_KEY
       ExecStart = "${pkgs.amp-cli}/bin/amp orb provider ${dispatch}";
       Restart = "always";
